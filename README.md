@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Boneza Coffee — website
 
-## Getting Started
+The new Boneza Coffee site: single-origin Red Bourbon from Boneza, on Lake Kivu.
+Built with Next.js (App Router) and three.js.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build
+npm start          # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Pages
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+| URL          | File                     | What it is |
+|--------------|--------------------------|------------|
+| `/`          | `components/TheBag.jsx`  | Home: pour splash, 3D bag on scroll, sizes, photo ring |
+| `/shop`      | `components/Shop.jsx`    | Product page: size, how often, quantity, add to bag |
+| `/story`     | `components/Story.jsx`   | Our story: pinned scroll film of six photos |
+| `/wholesale` | `components/Wholesale.jsx` | Offers deck and quotation form |
+| `/contact`   | `components/Contact.jsx` | Contact details and message form |
+| `/bag`       | `components/Cart.jsx`    | Bag → delivery → payment → done |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Shared: `components/SiteHeader.jsx`, `components/SiteFooter.jsx`.
+Images: `public/images/` (real Boneza photos, bag cut-out and logos).
 
-## Learn More
+## How the pages are built
 
-To learn more about Next.js, take a look at the following resources:
+The pages were converted from the approved design. Each one is a class with two parts:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `renderVals()` works out the values the page shows (prices, labels, links, handlers);
+- `template(v)` is the markup, reading those values as `v.something`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`lib/dc.js` holds the small base class (`DCLogic`) and `usePhone()`, which is true on screens
+700 px wide or less. Phone layout itself comes from the `@media (max-width:700px)` rules in
+each page's CSS.
 
-## Deploy on Vercel
+The bag is saved in the browser (`localStorage`, key `boneza-bag`) and also passed in the
+link (`/bag?bag=<size>-<qty>-<once|sub>`), so the size picked on Shop carries over.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Not done yet
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Real payments and orders.** Checkout is a prototype: no payment is taken and no order is
+  sent anywhere. MTN MoMo, Airtel Money and card payments need a payment provider and a server
+  to record orders.
+- **Forms.** The wholesale and contact forms show a thank-you message but don't send anything yet.
+- **Server rendering / SEO.** Pages render in the browser only (`components/ClientOnly.jsx`),
+  because they read the screen size and saved bag as they start. Search engines see the page
+  titles and descriptions, but not the page text yet.
+- **Image optimisation.** Images are plain `<img>` tags (the lint warnings suggest `next/image`).
+- **Facts to confirm with Boneza** (shown on the site as `[... TO CONFIRM ...]`):
+  tasting notes, grind options, subscription price, Kigali delivery fee, rest-of-Rwanda
+  delivery days and cost, shop opening hours, wholesale price list, order number format.

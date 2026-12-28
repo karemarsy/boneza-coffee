@@ -240,9 +240,11 @@ class Component extends DCLogic {
                                 {"Shop the coffee →"}
                               </a>
                               {" "}
-                              <button type="button" onClick={v.undo} className="pill" style={{ background: "#FBF8F3", color: "#1A1A1A" }}>
-                                {"Put it back"}
-                              </button>
+                              {v.canUndo ? (
+                                <button type="button" onClick={v.undo} className="pill" style={{ background: "#FBF8F3", color: "#1A1A1A" }}>
+                                  {"Put it back"}
+                                </button>
+                              ) : null}
                               {" "}
                             </div>
                             {" "}
@@ -556,7 +558,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     const b = this.readLink() || this.loadBag();
-    this.state = { step: 0, size: b && b.size >= 0 && b.size <= 2 ? b.size : 1, qty: b && b.qty > 0 ? b.qty : 1, removed: !!(b && b.qty === 0), mode: b && b.mode === 'sub' ? 'sub' : 'once', ship: 'kigali', pay: 'momo', name: '' };
+    this.state = { step: 0, size: b && b.size >= 0 && b.size <= 2 ? b.size : 1, qty: b && b.qty > 0 ? b.qty : 1, removed: !b || !(b.qty > 0), canUndo: false, mode: b && b.mode === 'sub' ? 'sub' : 'once', ship: 'kigali', pay: 'momo', name: '' };
   }
   loadBag() { try { return JSON.parse(window.localStorage.getItem('boneza-bag') || 'null'); } catch (e) { return null; } }
   saveBag(o) { try { window.localStorage.setItem('boneza-bag', JSON.stringify(o)); } catch (e) {} }
@@ -654,7 +656,8 @@ class Component extends DCLogic {
       sizes: S.map((s, i) => Object.assign({ size: s.size, price: this.money(s.p), pick: () => this.setState({ size: i }) }, on(i === st.size))),
       dec: () => this.setState({ qty: Math.max(1, st.qty - 1) }),
       inc: () => this.setState({ qty: Math.min(20, st.qty + 1) }),
-      remove: () => this.setState({ removed: true }),
+      remove: () => this.setState({ removed: true, canUndo: true }),
+      canUndo: !!st.canUndo,
       undo: () => this.setState({ removed: false, qty: Math.max(1, st.qty) }),
       lineLabel: 'Boneza coffee ' + cur.size + ' × ' + qty + (st.mode === 'sub' ? ' · every month' : ''),
       subtotal: this.money(sub),

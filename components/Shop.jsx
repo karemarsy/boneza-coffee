@@ -55,7 +55,7 @@ class Component extends DCLogic {
         {" "}
         <div className="wrap" style={{ maxWidth: "1280px", margin: "0 auto", padding: "20px 40px 0" }}>
           {" "}
-          <SiteHeader active={"shop"} phone={v.phone} count={v.qty} />
+          <SiteHeader active={"shop"} phone={v.phone} />
           {" "}
         </div>
         {" "}
@@ -591,7 +591,6 @@ class Component extends DCLogic {
       el.style.transform = 'translateY(' + ((1 - a) * 70).toFixed(1) + 'px)';
     }
   }
-  componentDidUpdate() { this.saveBag({ size: this.state.size, qty: this.state.qty, mode: this.state.mode }); }
   money(n) { return 'RWF ' + n.toLocaleString('en-US'); }
   renderVals() {
     const P = !!this.props.phone;

@@ -5,7 +5,9 @@ import { createPortal } from 'react-dom';
 import { DCLogic, usePhone } from '@/lib/dc';
 
 
-const CSS = `body{margin:0}`;
+const CSS = `body{margin:0}
+@media (max-width:700px){.bp header.sh .sh-nav{gap:12px!important;justify-content:space-between}}
+@media (max-width:380px){.bp header.sh .sh-nav{gap:8px!important;font-size:12.5px!important}}`;
 
 class Component extends DCLogic {
   componentDidMount() {
@@ -52,7 +54,7 @@ class Component extends DCLogic {
           {" "}
           {(v.links || []).map((l, l$i) => (
             <Fragment key={l$i}>
-              <a href={l.href} style={{ textDecoration: "none", padding: "12px 0", color: l.color, borderBottom: `2px solid ${l.line}` }}>
+              <a href={l.href} style={{ textDecoration: "none", whiteSpace: "nowrap", padding: "12px 0", color: l.color, borderBottom: `2px solid ${l.line}` }}>
                 {l.label}
               </a>
             </Fragment>

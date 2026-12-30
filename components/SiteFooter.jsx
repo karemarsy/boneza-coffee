@@ -4,7 +4,8 @@ import React, { Fragment } from 'react';
 import { DCLogic, usePhone } from '@/lib/dc';
 
 
-const CSS = `body{margin:0}`;
+const CSS = `body{margin:0}
+@media (max-width:700px){.sf-cols a{display:inline-flex;align-items:center;min-height:44px}}`;
 
 class Component extends DCLogic {
   template(v) {

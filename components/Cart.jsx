@@ -463,6 +463,8 @@ class Component extends DCLogic {
                   {" "}
                 </div>
                 {" "}
+                {/* Nothing to sum up when the bag is empty. */}
+                {v.hasItem ? (
                 <aside aria-label="Order summary" className="pad-m sum-sticky" style={{ position: "sticky", top: "24px", padding: "32px", borderRadius: "32px", background: "#1A1A1A", color: "#FBF8F3" }}>
                   {" "}
                   <p className="mono" style={{ margin: "0", color: "#AA7F54" }}>
@@ -508,6 +510,7 @@ class Component extends DCLogic {
                   </ul>
                   {" "}
                 </aside>
+                ) : null}
                 {" "}
               </div>
             </>

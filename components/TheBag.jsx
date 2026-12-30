@@ -10,6 +10,7 @@ const CSS = `body{margin:0;background:#1A1A1A}
 .bz .disp{font-family:'Hedvig Letters Serif',Georgia,serif;font-weight:400;letter-spacing:-0.035em;line-height:.92}
 .bz .mono{font-family:Manrope,sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase}
 .bz .serif{font-family:'Hedvig Letters Serif',Georgia,serif;font-style:normal;font-weight:400;letter-spacing:-0.01em}
+.bz .hdr-menu{display:none!important}
 .bz .pill{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px 'DM Sans',sans-serif;text-decoration:none;cursor:pointer;border:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s}
 .bz .pill:hover{transform:translateY(-3px) scale(1.03)}
 .bz .pill:focus-visible,.bz button:focus-visible,.bz a:focus-visible{outline:3px solid #AA7F54;outline-offset:3px}
@@ -27,6 +28,10 @@ const CSS = `body{margin:0;background:#1A1A1A}
 .bz .hdr{top:10px!important;padding:6px 6px 6px 12px!important}
 .bz .hdr-logo{height:50px!important;margin:-10px 0 -10px -4px!important}
 .bz .hdr-nav{display:none!important}
+.bz .hdr-menu{display:inline-flex!important;margin-left:auto;padding:0 18px!important}
+.bz .hdr-nav.open{display:flex!important;flex-direction:column;position:absolute;top:calc(100% + 8px);left:0;right:0;gap:0!important;padding:8px 10px;background:#1A1A1A;border-radius:24px;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)}
+.bz .hdr-nav.open a{display:flex;align-items:center;min-height:48px;padding:0 14px;font-size:16px;color:#FBF8F3;border-bottom:1px solid rgba(251,248,243,.08)}
+.bz .hdr-nav.open a:last-child{border-bottom:0}
 .bz .hw1{font-size:97px!important}.bz .hw2{font-size:92px!important}.bz .hw3{font-size:85px!important}.bz .hw4{font-size:88px!important}.bz .hw5{font-size:64px!important}
 .bz .front-word{font-size:69px!important;bottom:200px!important}
 .bz .hero-copy{left:20px!important;right:20px!important;bottom:28px!important;width:auto!important;height:150px!important}
@@ -56,11 +61,12 @@ const CSS = `body{margin:0;background:#1A1A1A}
 .bz .drop-bag{height:180px!important;right:-6px!important;top:-40px!important}
 .bz .stack{zoom:.58;height:620px!important}
 .bz .h-trade{font-size:59px!important}
-.bz .foot{height:520px!important}
+.bz .foot{height:720px!important}
 .bz .foot-cols{flex-direction:column!important;padding:40px 20px 0!important;gap:14px!important}
 .bz .foot-cols > span{text-align:left!important}
 .bz .foot-cols .serif{font-size:24px!important}
-.bz .foot-bag{height:220px!important}
+.bz .foot-bag{height:220px!important;bottom:70px!important;transform:translate(-50%,0) rotate(4deg)!important}
+.bz .foot-cols a{display:inline-flex;align-items:center;min-height:44px}
 .bz .foot-word{font-size:100px!important;bottom:-6px!important}
 .bz .pill{min-height:44px}
 }
@@ -85,7 +91,7 @@ class Component extends DCLogic {
             <img src="/images/logo-light.png" alt="Boneza Coffee, flavours of our origin" style={{ height: "100%", width: "auto", display: "block" }} />
           </a>
           {" "}
-          <nav aria-label="Main" className="hdr-nav" style={{ display: "flex", gap: "30px", fontSize: "14px", fontWeight: "500" }}>
+          <nav id="home-nav" aria-label="Main" className={v.menuClass} onClick={v.closeMenu} style={{ display: "flex", gap: "30px", fontSize: "14px", fontWeight: "500" }}>
             {" "}
             <a href={v.navShop} style={{ textDecoration: "none" }}>
               {"Shop"}
@@ -104,6 +110,10 @@ class Component extends DCLogic {
             </a>
             {" "}
           </nav>
+          {" "}
+          <button type="button" className="pill hdr-menu" aria-expanded={v.menuOpen} aria-controls="home-nav" onClick={v.toggleMenu} style={{ background: "transparent", color: "#FBF8F3", border: "1px solid rgba(251,248,243,0.35)" }}>
+            {v.menuOpen ? "Close" : "Menu"}
+          </button>
           {" "}
           <a href={v.navCart} ref={v.setCartBtn} className="pill" style={{ background: "#AA7F54", color: "#1A1A1A" }}>
             {"Bag "}
@@ -531,7 +541,7 @@ class Component extends DCLogic {
 
   constructor(props) {
     super(props);
-    this.state = { cart: 0, added: -1, demo: false, hover: -1, narrow: false };
+    this.state = { cart: 0, added: -1, demo: false, hover: -1, narrow: false, menu: false };
     this.t = 0; this.mx = 0; this.my = 0; this.spin = 0; this.spinV = 0; this.ring = 0; this.ringV = 0.0025;
     this.taps = []; this.vel = 0; this.lastY = 0; this.m1 = 0; this.m2 = 0;
     const R = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -539,6 +549,9 @@ class Component extends DCLogic {
     this.cherries = Array.from({ length: 16 }, (_, i) => ({ a: R(i + 70), b: R(i + 170), c: R(i + 270) }));
   }
   componentDidMount() {
+    // Escape closes the phone menu wherever the focus is.
+    this.onMenuKey = (e) => { if (e.key === 'Escape' && this.state.menu) this.setState({ menu: false }); };
+    document.addEventListener('keydown', this.onMenuKey);
     this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     this.onUpG = () => { setTimeout(() => { this.drag = null; }, 0); };
     this.onMoveG = (e) => {
@@ -565,6 +578,7 @@ class Component extends DCLogic {
     try { import('three').then((T) => this.initGL(T)).catch(() => {}); } catch (e) {}
   }
   componentWillUnmount() {
+    document.removeEventListener('keydown', this.onMenuKey);
     cancelAnimationFrame(this.raf);
     cancelAnimationFrame(this.splashRaf);
     // Leaving mid-splash must give scrolling back.
@@ -1058,6 +1072,11 @@ class Component extends DCLogic {
     ].map((ph, i, all) => Object.assign({}, ph, { a: Math.round(i * 360 / all.length) }));
     const PH = !!this.props.phone, LK = (d, p) => (PH ? p : d);
     return {
+      // Phone menu: the page links open as a drop-down under the header.
+      menuOpen: !!this.state.menu,
+      menuClass: 'hdr-nav' + (this.state.menu ? ' open' : ''),
+      toggleMenu: () => this.setState({ menu: !this.state.menu }),
+      closeMenu: (e) => { if (e.target.closest('a')) this.setState({ menu: false }); },
       navShop: LK('/shop', '/shop'), navStory: LK('/story', '/story'), navWholesale: LK('/wholesale', '/wholesale'), navContact: LK('/contact', '/contact'), navCart: LK('/bag', '/bag'),
       cart: S.cart, heroH: S.demo ? 900 : 5200, chapters: chapters, sizes: sizes, photos: photos,
       setSplash: (el) => { this.splashC = el; },

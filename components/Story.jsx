@@ -36,8 +36,12 @@ const CSS = `body{margin:0;background:#FBF8F3}
 .bp .stage{height:480px!important;position:relative!important;top:0!important}
 .bp .stage-word{font-size:110px!important}
 .bp .bag-img{height:380px!important}
-.bp .grid4{grid-template-columns:1fr 1fr!important}
+.bp .grid4{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .bp .sizes{grid-template-columns:1fr!important}
+}
+@media (max-width:420px){
+.bp .grid4 > div{padding:20px 16px!important}
+.bp .grid4 dd{font-size:27px!important}
 }
 
 

@@ -106,7 +106,7 @@ class Component extends DCLogic {
               {" "}
             </div>
             {" "}
-            <div className="wrap" style={{ position: "relative", zIndex: "5", maxWidth: "1280px", margin: "0 auto", padding: "20px 40px 0" }}>
+            <div className="wrap" style={{ position: "relative", zIndex: "6", maxWidth: "1280px", margin: "0 auto", padding: "20px 40px 0" }}>
               {" "}
               <SiteHeader active={"story"} phone={v.phone} />
               {" "}
@@ -254,8 +254,9 @@ class Component extends DCLogic {
               {" "}
               <div role="img" aria-label="Kigali to Boneza: about 165 kilometres west, to the shores of Lake Kivu" style={{ position: "relative", marginTop: "56px", height: "220px", borderRadius: "32px", background: "#FBF8F3", overflow: "hidden" }}>
                 {" "}
-                <svg viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true" style={{ position: "absolute", inset: "0", width: "100%", height: "100%" }}>
-                  <path d="M120 150 C 330 40, 520 190, 700 110 S 1000 60, 1080 120" fill="none" stroke="#AA7F54" strokeWidth="3" strokeDasharray="2 12" strokeLinecap="round"></path>
+                {/* The route runs from the Boneza dot to the Kigali dot (both 22px wide, 6% in from each side) and stays above the labels. */}
+                <svg viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true" style={{ position: "absolute", top: "0", height: "100%", left: "calc(6% + 11px)", width: "calc(88% - 22px)", overflow: "visible" }}>
+                  <path d="M0 74 C 250 94, 350 94, 500 79 S 750 45, 1000 72" fill="none" stroke="#AA7F54" strokeWidth="3" strokeDasharray="2 12" strokeLinecap="round" vectorEffect="non-scaling-stroke"></path>
                 </svg>
                 {" "}
                 <div style={{ position: "absolute", left: "6%", top: "50%", transform: "translateY(-50%)" }}>

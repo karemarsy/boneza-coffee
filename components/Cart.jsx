@@ -142,7 +142,7 @@ class Component extends DCLogic {
           {" "}
           {v.notDone ? (
             <>
-              <div className="stack-m" style={{ marginTop: "40px", display: "grid", gridTemplateColumns: "minmax(0, 1.5fr) minmax(0, 1fr)", gap: "40px", alignItems: "start" }}>
+              <div className="stack-m" style={{ marginTop: "40px", display: "grid", gridTemplateColumns: v.hasItem ? "minmax(0, 1.5fr) minmax(0, 1fr)" : "minmax(0, 1fr)", gap: "40px", alignItems: "start" }}>
                 {" "}
                 <div>
                   {" "}

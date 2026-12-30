@@ -24,6 +24,7 @@ const CSS = `body{margin:0;background:#1A1A1A}
 .bz .stack:hover img:nth-child(2){transform:translate(0,-50px) rotate(3deg)!important}
 .bz .stack:hover img:nth-child(3){transform:translate(210px,20px) rotate(16deg)!important}
 @media (prefers-reduced-motion: reduce){.bz *{transition:none!important}}
+@media (min-width: 701px) and (max-width: 1320px){.bz .front-word{font-size:124px!important;bottom:270px!important}}
 @media (max-width: 700px){
 .bz .hdr{top:10px!important;padding:6px 6px 6px 12px!important}
 .bz .hdr-logo{height:50px!important;margin:-10px 0 -10px -4px!important}

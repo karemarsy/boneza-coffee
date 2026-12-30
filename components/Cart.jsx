@@ -256,7 +256,7 @@ class Component extends DCLogic {
                   {" "}
                   {v.isDelivery ? (
                     <>
-                      <form className="rise" onSubmit={v.toPayment}>
+                      <form className="rise" onSubmit={v.toPayment} onInput={v.keep}>
                         {" "}
                         <fieldset style={{ border: "0", padding: "0", margin: "0" }}>
                           {" "}
@@ -296,14 +296,14 @@ class Component extends DCLogic {
                             <span className="lbl">
                               {"Full name *"}
                             </span>
-                            <input className="field" name="name" required={true} autoComplete="name" />
+                            <input className="field" name="name" defaultValue={v.f.name} required={true} autoComplete="name" />
                           </label>
                           {" "}
                           <label>
                             <span className="lbl">
                               {"Phone *"}
                             </span>
-                            <input className="field" name="tel" type="tel" required={true} autoComplete="tel" placeholder="+250" />
+                            <input className="field" name="tel" defaultValue={v.f.tel} type="tel" required={true} autoComplete="tel" placeholder="+250" />
                           </label>
                           {" "}
                         </div>
@@ -314,7 +314,7 @@ class Component extends DCLogic {
                               <span className="lbl">
                                 {"Delivery address *"}
                               </span>
-                              <input className="field" name="address" required={true} autoComplete="street-address" placeholder="District, sector, street, house" />
+                              <input className="field" name="address" defaultValue={v.f.address} required={true} autoComplete="street-address" placeholder="District, sector, street, house" />
                             </label>
                           </>
                         ) : null}
@@ -349,7 +349,7 @@ class Component extends DCLogic {
                   {" "}
                   {v.isPayment ? (
                     <>
-                      <form className="rise" onSubmit={v.placeOrder}>
+                      <form className="rise" onSubmit={v.placeOrder} onInput={v.keep}>
                         {" "}
                         <fieldset style={{ border: "0", padding: "0", margin: "0" }}>
                           {" "}
@@ -385,7 +385,7 @@ class Component extends DCLogic {
                               <span className="lbl">
                                 {v.walletLabel}{" *"}
                               </span>
-                              <input className="field" name="wallet" type="tel" required={true} autoComplete="tel" placeholder="07X XXX XXXX" />
+                              <input className="field" name="wallet" defaultValue={v.f.wallet} type="tel" required={true} autoComplete="tel" placeholder="07X XXX XXXX" />
                             </label>
                             <p style={{ margin: "14px 0 0", display: "flex", gap: "12px", alignItems: "flex-start", padding: "16px 18px", borderRadius: "16px", background: "#F0E8DC", fontSize: "15px", lineHeight: "1.6" }}>
                               <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#AA7F54" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flex: "none", marginTop: "2px" }}>
@@ -407,14 +407,14 @@ class Component extends DCLogic {
                                 <span className="lbl">
                                   {"Name on card *"}
                                 </span>
-                                <input className="field" name="cname" required={true} autoComplete="cc-name" />
+                                <input className="field" name="cname" defaultValue={v.f.cname} required={true} autoComplete="cc-name" />
                               </label>
                               {" "}
                               <label>
                                 <span className="lbl">
                                   {"Card number *"}
                                 </span>
-                                <input className="field" name="cnum" required={true} inputMode="numeric" autoComplete="cc-number" placeholder="Visa or Mastercard" />
+                                <input className="field" name="cnum" defaultValue={v.f.cnum} required={true} inputMode="numeric" autoComplete="cc-number" placeholder="Visa or Mastercard" />
                               </label>
                               {" "}
                               <div className="grid2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
@@ -423,14 +423,14 @@ class Component extends DCLogic {
                                   <span className="lbl">
                                     {"Expiry *"}
                                   </span>
-                                  <input className="field" name="cexp" required={true} autoComplete="cc-exp" placeholder="MM / YY" />
+                                  <input className="field" name="cexp" defaultValue={v.f.cexp} required={true} autoComplete="cc-exp" placeholder="MM / YY" />
                                 </label>
                                 {" "}
                                 <label>
                                   <span className="lbl">
                                     {"Security code *"}
                                   </span>
-                                  <input className="field" name="ccvc" required={true} inputMode="numeric" autoComplete="cc-csc" placeholder="CVC" />
+                                  <input className="field" name="ccvc" defaultValue={v.f.ccvc} required={true} inputMode="numeric" autoComplete="cc-csc" placeholder="CVC" />
                                 </label>
                                 {" "}
                               </div>
@@ -640,7 +640,7 @@ class Component extends DCLogic {
       homeHref: L('/', '/'),
       shopHref: L('/shop', '/shop') + '?bag=' + st.size + '-' + Math.max(1, st.qty) + '-' + st.mode,
       storyHref: L('/story', '/story'),
-      count: qty,
+      count: st.step === 3 ? 0 : qty,
       heading: st.step === 3 ? 'Order placed' : (st.step === 0 ? 'Your bag' : 'Checkout'),
       showSteps: st.step < 3,
       steps: labels.map((l, i) => ({
@@ -668,6 +668,9 @@ class Component extends DCLogic {
       isMobile: st.pay !== 'card', isCard: st.pay === 'card',
       walletLabel: PY[st.pay].label,
       toBag: go(0), toDelivery: go(1),
+      // What the buyer typed stays in memory only, so stepping back keeps it.
+      f: this.typed || (this.typed = {}),
+      keep: (e) => { const t = e.target; if (t && t.name) (this.typed || (this.typed = {}))[t.name] = t.value; },
       toPayment: (e) => {
         e.preventDefault();
         const f = new FormData(e.currentTarget);
